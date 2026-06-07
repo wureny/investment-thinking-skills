@@ -10,6 +10,8 @@
 
 This is not a loose prompt collection. The skills are designed to work together as a practical thinking system for reading reports, studying business decisions, forming investment questions, combining analytical lenses, and turning mistakes into durable process memory.
 
+The suite includes a lightweight triage skill, `investment-thinking-triage`, that helps choose the right starting point when a request crosses reading, business learning, and investment analysis. It is a soft router, not a rigid workflow engine.
+
 ## Install
 
 Install all skills:
@@ -23,7 +25,7 @@ Or clone the repository and copy the skill directories into your agent skills di
 ```bash
 git clone https://github.com/wureny/investment-thinking-skills.git
 mkdir -p ~/.agents/skills
-cp -R investment-thinking-skills/{question-upgrade,decision-trace,investment-question-craft,investment-metacognition,equity-zero-or-hundred,investment-error-library,tech-earnings-deepdive,us-value-investing,us-market-sentiment,macro-liquidity} ~/.agents/skills/
+cp -R investment-thinking-skills/{investment-thinking-triage,question-upgrade,decision-trace,investment-question-craft,investment-metacognition,equity-zero-or-hundred,investment-error-library,tech-earnings-deepdive,us-value-investing,us-market-sentiment,macro-liquidity} ~/.agents/skills/
 ```
 
 No manual setup is required. Framework files, reference files, and templates are bundled with each skill. Persistent investment error logs and checklist files are created on first post-mortem use under:
@@ -34,6 +36,14 @@ investment-process/error-patterns.md
 ```
 
 ## Skill Layers
+
+### Triage Layer
+
+Use this only when the right entry point is unclear or the user's request crosses content reading, business decision learning, and investment analysis.
+
+| Skill | Use it for |
+| --- | --- |
+| `investment-thinking-triage` | Identify the surface request, reframe the deeper decision, choose the smallest useful starting skill, and name one conditional handoff without forcing a rigid workflow. |
 
 ### General Thinking Layer
 
@@ -67,6 +77,28 @@ These skills provide specialized lenses used by the metacognition layer.
 | `macro-liquidity` | Fed liquidity, SOFR, Treasury volatility, yen carry signals, and macro liquidity risk assessment. |
 
 ## How the Skills Work Together
+
+### Choosing the entry point
+
+Use `investment-thinking-triage` when the request is broad or cross-domain. It should not replace specialist skills. Its job is to prevent over-analysis and bridge the two main chains:
+
+```text
+question-upgrade -> decision-trace -> investment-question-craft
+investment-metacognition -> analytical plugins -> investment-error-library
+```
+
+Example flow:
+
+```text
+"Help me think about this OpenAI article"
+-> investment-thinking-triage
+-> surface request: article analysis
+-> deeper decision: what frame the article is using
+-> start with question-upgrade
+-> move to investment-question-craft only if investment implications matter
+```
+
+If the user already asks for a clear buy/hold/sell judgment, skip triage and use `investment-metacognition`. If the user asks for a trade post-mortem, skip triage and use `investment-error-library`.
 
 ### Reading a report or essay
 
