@@ -1,0 +1,5 @@
+investment-process/
+.DS_Store
+node_modules/
+.cache/
+tmp/

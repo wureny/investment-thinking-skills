@@ -1,0 +1,30 @@
+Investment Thinking Skills
+Copyright (c) 2026 Wureny
+
+This project is licensed under the MIT License. See LICENSE.
+
+Portions of the analytical plugin layer are adapted from or inspired by:
+
+Day1Global-Skills
+Repository: https://github.com/star23/Day1Global-Skills
+Original copyright: Copyright (c) 2026 Star
+License: MIT License
+
+The affected skills are:
+- tech-earnings-deepdive
+- us-value-investing
+- us-market-sentiment
+- macro-liquidity
+
+The original MIT license permits use, copying, modification, merging,
+publication, distribution, sublicensing, and sale, provided the copyright
+notice and permission notice are included in all copies or substantial
+portions of the software.
+
+This repository adds additional workflow and method layers, including:
+- question-upgrade
+- decision-trace
+- investment-question-craft
+- investment-metacognition
+- equity-zero-or-hundred
+- investment-error-library
